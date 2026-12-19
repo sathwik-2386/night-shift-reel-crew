@@ -1,0 +1,321 @@
+  0           0 RESUME                   0
+
+  1           2 LOAD_CONST               0 (0)
+              4 LOAD_CONST               1 (None)
+              6 IMPORT_NAME              0 (time)
+              8 STORE_NAME               0 (time)
+
+  2          10 LOAD_CONST               0 (0)
+             12 LOAD_CONST               2 (('log_event', 'save_state', 'load_state', 'clear_state'))
+             14 IMPORT_NAME              1 (logger_state)
+             16 IMPORT_FROM              2 (log_event)
+             18 STORE_NAME               2 (log_event)
+             20 IMPORT_FROM              3 (save_state)
+             22 STORE_NAME               3 (save_state)
+             24 IMPORT_FROM              4 (load_state)
+             26 STORE_NAME               4 (load_state)
+             28 IMPORT_FROM              5 (clear_state)
+             30 STORE_NAME               5 (clear_state)
+             32 POP_TOP
+
+  3          34 LOAD_CONST               0 (0)
+             36 LOAD_CONST               3 (('fetch_trends',))
+             38 IMPORT_NAME              6 (agents.trend_scout)
+             40 IMPORT_FROM              7 (fetch_trends)
+             42 STORE_NAME               7 (fetch_trends)
+             44 POP_TOP
+
+  4          46 LOAD_CONST               0 (0)
+             48 LOAD_CONST               4 (('score_and_filter',))
+             50 IMPORT_NAME              8 (agents.niche_analyzer)
+             52 IMPORT_FROM              9 (score_and_filter)
+             54 STORE_NAME               9 (score_and_filter)
+             56 POP_TOP
+
+  5          58 LOAD_CONST               0 (0)
+             60 LOAD_CONST               5 (('generate_scripts',))
+             62 IMPORT_NAME             10 (agents.script_writer)
+             64 IMPORT_FROM             11 (generate_scripts)
+             66 STORE_NAME              11 (generate_scripts)
+             68 POP_TOP
+
+  6          70 LOAD_CONST               0 (0)
+             72 LOAD_CONST               6 (('write_morning_report',))
+             74 IMPORT_NAME             12 (agents.report_generator)
+             76 IMPORT_FROM             13 (write_morning_report)
+             78 STORE_NAME              13 (write_morning_report)
+             80 POP_TOP
+
+  8          82 BUILD_LIST               0
+             84 LOAD_CONST               7 (('AI tools & automation', 'student tech hacks', 'pop culture memes'))
+             86 LIST_EXTEND              1
+             88 STORE_NAME              14 (NICHES)
+
+  9          90 LOAD_CONST               8 (6)
+             92 STORE_NAME              15 (TOTAL_HOURS)
+
+ 10          94 LOAD_CONST               9 (3600)
+             96 STORE_NAME              16 (INTERVAL_SECONDS)
+
+ 13          98 LOAD_CONST              13 (('return', None))
+            100 LOAD_CONST              10 (<code object run_cycle at 0x30cc80a0, file "/home/sama/main.py", line 13>)
+            102 MAKE_FUNCTION            4 (annotations)
+            104 STORE_NAME              17 (run_cycle)
+
+ 48         106 LOAD_CONST              13 (('return', None))
+            108 LOAD_CONST              11 (<code object main at 0x7d9b54f1d5f0, file "/home/sama/main.py", line 48>)
+            110 MAKE_FUNCTION            4 (annotations)
+            112 STORE_NAME              18 (main)
+
+ 62         114 LOAD_NAME               19 (__name__)
+            116 LOAD_CONST              12 ('__main__')
+            118 COMPARE_OP              40 (==)
+            122 POP_JUMP_IF_FALSE        8 (to 140)
+
+ 63         124 PUSH_NULL
+            126 LOAD_NAME               18 (main)
+            128 CALL                     0
+            136 POP_TOP
+            138 RETURN_CONST             1 (None)
+
+ 62     >>  140 RETURN_CONST             1 (None)
+
+Disassembly of <code object run_cycle at 0x30cc80a0, file "/home/sama/main.py", line 13>:
+ 13           0 RESUME                   0
+
+ 14           2 LOAD_GLOBAL              1 (NULL + load_state)
+             12 CALL                     0
+             20 UNPACK_SEQUENCE          2
+             24 STORE_FAST               0 (step)
+             26 STORE_FAST               1 (data)
+
+ 15          28 LOAD_FAST                0 (step)
+             30 LOAD_CONST               1 (0)
+             32 COMPARE_OP              68 (>)
+             36 POP_JUMP_IF_FALSE       19 (to 76)
+
+ 16          38 LOAD_GLOBAL              3 (NULL + log_event)
+             48 LOAD_CONST               2 ('system picked up again from step ')
+             50 LOAD_FAST                0 (step)
+             52 LOAD_CONST               3 (1)
+             54 BINARY_OP                0 (+)
+             58 FORMAT_VALUE             0
+             60 LOAD_CONST               4 (' of 4')
+             62 BUILD_STRING             3
+             64 CALL                     1
+             72 POP_TOP
+             74 JUMP_FORWARD            11 (to 98)
+
+ 18     >>   76 LOAD_GLOBAL              3 (NULL + log_event)
+             86 LOAD_CONST               5 ('cycle started: researching viral Instagram Reels niches')
+             88 CALL                     1
+             96 POP_TOP
+
+ 21     >>   98 LOAD_FAST                0 (step)
+            100 LOAD_CONST               3 (1)
+            102 COMPARE_OP               2 (<)
+            106 POP_JUMP_IF_FALSE       56 (to 220)
+
+ 22         108 LOAD_GLOBAL              5 (NULL + fetch_trends)
+            118 LOAD_GLOBAL              6 (NICHES)
+            128 CALL                     1
+            136 STORE_FAST               2 (trends)
+
+ 23         138 LOAD_FAST                2 (trends)
+            140 LOAD_FAST                1 (data)
+            142 LOAD_CONST               6 ('trends')
+            144 STORE_SUBSCR
+
+ 24         148 LOAD_GLOBAL              9 (NULL + save_state)
+            158 LOAD_CONST               3 (1)
+            160 LOAD_FAST                1 (data)
+            162 CALL                     2
+            170 POP_TOP
+
+ 25         172 LOAD_GLOBAL              3 (NULL + log_event)
+            182 LOAD_CONST               7 ('scout collected ')
+            184 LOAD_GLOBAL             11 (NULL + len)
+            194 LOAD_FAST                2 (trends)
+            196 CALL                     1
+            204 FORMAT_VALUE             0
+            206 LOAD_CONST               8 (' raw topics')
+            208 BUILD_STRING             3
+            210 CALL                     1
+            218 POP_TOP
+
+ 28     >>  220 LOAD_FAST                0 (step)
+            222 LOAD_CONST               9 (2)
+            224 COMPARE_OP               2 (<)
+            228 POP_JUMP_IF_FALSE       55 (to 340)
+
+ 29         230 LOAD_GLOBAL             13 (NULL + score_and_filter)
+            240 LOAD_FAST                1 (data)
+            242 LOAD_CONST               6 ('trends')
+            244 BINARY_SUBSCR
+            248 CALL                     1
+            256 STORE_FAST               3 (top_ideas)
+
+ 30         258 LOAD_FAST                3 (top_ideas)
+            260 LOAD_FAST                1 (data)
+            262 LOAD_CONST              10 ('top_ideas')
+            264 STORE_SUBSCR
+
+ 31         268 LOAD_GLOBAL              9 (NULL + save_state)
+            278 LOAD_CONST               9 (2)
+            280 LOAD_FAST                1 (data)
+            282 CALL                     2
+            290 POP_TOP
+
+ 32         292 LOAD_GLOBAL              3 (NULL + log_event)
+            302 LOAD_CONST              11 ('analyzer selected top ')
+            304 LOAD_GLOBAL             11 (NULL + len)
+            314 LOAD_FAST                3 (top_ideas)
+            316 CALL                     1
+            324 FORMAT_VALUE             0
+            326 LOAD_CONST              12 (' viral Reel ideas')
+            328 BUILD_STRING             3
+            330 CALL                     1
+            338 POP_TOP
+
+ 35     >>  340 LOAD_FAST                0 (step)
+            342 LOAD_CONST              13 (3)
+            344 COMPARE_OP               2 (<)
+            348 POP_JUMP_IF_FALSE       55 (to 460)
+
+ 36         350 LOAD_GLOBAL             15 (NULL + generate_scripts)
+            360 LOAD_FAST                1 (data)
+            362 LOAD_CONST              10 ('top_ideas')
+            364 BINARY_SUBSCR
+            368 CALL                     1
+            376 STORE_FAST               4 (scripts)
+
+ 37         378 LOAD_FAST                4 (scripts)
+            380 LOAD_FAST                1 (data)
+            382 LOAD_CONST              14 ('scripts')
+            384 STORE_SUBSCR
+
+ 38         388 LOAD_GLOBAL              9 (NULL + save_state)
+            398 LOAD_CONST              13 (3)
+            400 LOAD_FAST                1 (data)
+            402 CALL                     2
+            410 POP_TOP
+
+ 39         412 LOAD_GLOBAL              3 (NULL + log_event)
+            422 LOAD_CONST              15 ('writer drafted ')
+            424 LOAD_GLOBAL             11 (NULL + len)
+            434 LOAD_FAST                4 (scripts)
+            436 CALL                     1
+            444 FORMAT_VALUE             0
+            446 LOAD_CONST              16 (' hooks and scripts')
+            448 BUILD_STRING             3
+            450 CALL                     1
+            458 POP_TOP
+
+ 42     >>  460 LOAD_FAST                0 (step)
+            462 LOAD_CONST              17 (4)
+            464 COMPARE_OP               2 (<)
+            468 POP_JUMP_IF_FALSE       39 (to 548)
+
+ 43         470 LOAD_GLOBAL             17 (NULL + write_morning_report)
+            480 LOAD_FAST                1 (data)
+            482 LOAD_CONST              14 ('scripts')
+            484 BINARY_SUBSCR
+            488 CALL                     1
+            496 STORE_FAST               5 (report_path)
+
+ 44         498 LOAD_GLOBAL              3 (NULL + log_event)
+            508 LOAD_CONST              18 ('report morning report saved to ')
+            510 LOAD_FAST                5 (report_path)
+            512 FORMAT_VALUE             0
+            514 BUILD_STRING             2
+            516 CALL                     1
+            524 POP_TOP
+
+ 45         526 LOAD_GLOBAL             19 (NULL + clear_state)
+            536 CALL                     0
+            544 POP_TOP
+            546 RETURN_CONST             0 (None)
+
+ 42     >>  548 RETURN_CONST             0 (None)
+
+Disassembly of <code object main at 0x7d9b54f1d5f0, file "/home/sama/main.py", line 48>:
+ 48           0 RESUME                   0
+
+ 49           2 LOAD_GLOBAL              1 (NULL + range)
+             12 LOAD_CONST               1 (1)
+             14 LOAD_GLOBAL              2 (TOTAL_HOURS)
+             24 LOAD_CONST               1 (1)
+             26 BINARY_OP                0 (+)
+             30 CALL                     2
+             38 GET_ITER
+        >>   40 FOR_ITER                70 (to 184)
+             44 STORE_FAST               0 (cycle)
+
+ 50          46 NOP
+
+ 51          48 LOAD_GLOBAL              5 (NULL + log_event)
+             58 LOAD_CONST               2 ('shift hour ')
+             60 LOAD_FAST                0 (cycle)
+             62 FORMAT_VALUE             0
+             64 LOAD_CONST               3 ('/')
+             66 LOAD_GLOBAL              2 (TOTAL_HOURS)
+             76 FORMAT_VALUE             0
+             78 LOAD_CONST               4 (' starting')
+             80 BUILD_STRING             5
+             82 CALL                     1
+             90 POP_TOP
+
+ 52          92 LOAD_GLOBAL              7 (NULL + run_cycle)
+            102 CALL                     0
+            110 POP_TOP
+
+ 58         112 LOAD_FAST                0 (cycle)
+            114 LOAD_GLOBAL              2 (TOTAL_HOURS)
+            124 COMPARE_OP               2 (<)
+            128 POP_JUMP_IF_TRUE         1 (to 132)
+            130 JUMP_BACKWARD           46 (to 40)
+
+ 59     >>  132 LOAD_GLOBAL             11 (NULL + time)
+            142 LOAD_ATTR               12 (sleep)
+            162 LOAD_GLOBAL             14 (INTERVAL_SECONDS)
+            172 CALL                     1
+            180 POP_TOP
+            182 JUMP_BACKWARD           72 (to 40)
+
+ 49     >>  184 END_FOR
+            186 RETURN_CONST             0 (None)
+        >>  188 PUSH_EXC_INFO
+
+ 53         190 LOAD_GLOBAL              8 (Exception)
+            200 CHECK_EXC_MATCH
+            202 POP_JUMP_IF_FALSE       25 (to 254)
+            204 STORE_FAST               1 (exc)
+
+ 54         206 LOAD_GLOBAL              5 (NULL + log_event)
+            216 LOAD_CONST               5 ('system process stopped: ')
+            218 LOAD_FAST                1 (exc)
+            220 FORMAT_VALUE             0
+            222 BUILD_STRING             2
+            224 CALL                     1
+            232 POP_TOP
+
+ 56         234 POP_EXCEPT
+            236 LOAD_CONST               0 (None)
+            238 STORE_FAST               1 (exc)
+            240 DELETE_FAST              1 (exc)
+            242 POP_TOP
+            244 RETURN_CONST             0 (None)
+        >>  246 LOAD_CONST               0 (None)
+            248 STORE_FAST               1 (exc)
+            250 DELETE_FAST              1 (exc)
+            252 RERAISE                  1
+
+ 53     >>  254 RERAISE                  0
+        >>  256 COPY                     3
+            258 POP_EXCEPT
+            260 RERAISE                  1
+ExceptionTable:
+  48 to 110 -> 188 [1]
+  188 to 204 -> 256 [2] lasti
+  206 to 232 -> 246 [2] lasti
+  246 to 254 -> 256 [2] lasti
